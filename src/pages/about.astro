@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Orbit from '../components/Orbit.astro';
+import { contacts, facts, timeline } from '../data/site';
+---
+
+<Base title="About" description="About Akhil Nair, a PhD student in computational astrophysics at Clemson University.">
+  <div class="wrap">
+    <header class="page-head about-head">
+      <div>
+        <p class="label">About</p>
+        <h1>Mass to momentum to merger.</h1>
+      </div>
+      <Orbit class="about-mark" seed="akhil" size={170} stroke={0.8} />
+    </header>
+
+    <div class="about">
+      <div class="about__say">
+        <p>
+          I am a PhD student in the Computational Astrophysics Lab at Clemson University. I study binary black holes
+          and the gas that accretes onto them. My latest paper, with Jonathan Zrake, is on stochastic variability in
+          binary accretion.
+        </p>
+        <p>
+          I use hydrodynamic simulations, semi-analytical models and theory. The simulations run on GPUs, and I write
+          solvers for them in CUDA and JAX. I also make{' '}
+          <a href="https://akhiln.myportfolio.com/" rel="noopener">art and photographs</a>.
+        </p>
+      </div>
+
+      <dl class="facts">
+        {
+          facts.map(([k, v]) => (
+            <div>
+              <dt class="label">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <section class="group">
+      <h2 class="label">Log</h2>
+      <ul class="rows">
+        {
+          timeline.map((t) => (
+            <li>
+              <div class="row">
+                <span class="label row__meta">{t.when}</span>
+                <div>
+                  <h3 class="row__title">{t.what}</h3>
+                  <p class="row__desc">{t.note}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2 class="label">Elsewhere</h2>
+      <ul class="elsewhere">
+        {
+          contacts.map((c) => (
+            <li>
+              <a href={c.href} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>
+                {c.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .about-head h1 {
+    max-width: 11ch;
+  }
+  .about-head :global(.about-mark) {
+    flex: none;
+    color: var(--muted);
+  }
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+    border-top: 1px solid var(--rule);
+  }
+  .about__say {
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+    line-height: 1.32;
+  }
+  .about__say p + p {
+    margin-top: 1em;
+  }
+  .about__say em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .facts {
+    margin: 0;
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts div:first-child {
+    padding-top: 0.2rem;
+  }
+  .facts dt {
+    padding-top: 0.3rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .group {
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+  .group h2 {
+    margin-bottom: 0.7rem;
+  }
+  .elsewhere {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2.2rem;
+    font-family: var(--display);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  }
+  @media (max-width: 48rem) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .about-head :global(.about-mark) {
+      display: none;
+    }
+  }
+</style>

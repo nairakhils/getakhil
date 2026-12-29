@@ -1,0 +1,64 @@
+---
+import { contacts } from '../data/site';
+---
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p class="site-foot__motto">mass to momentum to merger</p>
+    <ul>
+      {
+        contacts.map((c) => (
+          <li class="site-foot__contact">
+            <a href={c.href} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>
+              {c.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-foot {
+    margin-top: auto;
+    padding-top: clamp(4rem, 9vw, 7rem);
+  }
+  .site-foot__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+    padding-block: 1.3rem 2rem;
+    border-top: 1px solid var(--rule);
+    max-width: none;
+  }
+  .site-foot__motto {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-size: 0.95rem;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  a {
+    text-decoration: none;
+  }
+  /* On wide screens the rail already carries these. */
+  @media (min-width: 56.01rem) {
+    .site-foot__contact {
+      display: none;
+    }
+  }
+</style>

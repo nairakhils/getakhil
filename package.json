@@ -1,0 +1,26 @@
+{
+  "name": "getakhil",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:physics": "node checks/physics.ts"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/montserrat": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "astro": "^7.5.3",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

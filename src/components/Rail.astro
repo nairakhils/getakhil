@@ -1,0 +1,187 @@
+---
+import { contacts } from '../data/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/writing/', label: 'Writing' },
+  { href: '/work/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+];
+---
+
+<header class="rail">
+  <div class="rail__who">
+    <a class="rail__name" href="/">Akhil Nair</a>
+    <p>Computational astrophysicist, Clemson University</p>
+  </div>
+
+  <nav aria-label="Primary">
+    {
+      links.map((l) => (
+        <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+          {l.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="rail__foot">
+    <ul>
+      {
+        contacts.map((c) => (
+          <li>
+            <a href={c.href} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>
+              {c.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <button class="theme" type="button" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"></circle>
+        <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"></path>
+      </svg>
+      <span class="theme__light">Dark</span>
+      <span class="theme__dark">Light</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('button.theme')) {
+    btn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+    });
+  }
+</script>
+
+<style>
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.4rem;
+    border-right: 1px solid var(--rule);
+  }
+  a {
+    text-decoration: none;
+  }
+  .rail__name {
+    font-family: var(--display);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    font-size: 1.15rem;
+  }
+  .rail__who p {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin-top: 0.35rem;
+    max-width: 11rem;
+  }
+  nav {
+    display: grid;
+    justify-items: start;
+  }
+  nav a {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 2rem;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+    padding-inline: 0.12em;
+    margin-left: -0.12em;
+  }
+  nav a[aria-current='page'] {
+    background: var(--hl);
+    color: var(--hl-ink);
+  }
+  .rail__foot {
+    display: grid;
+    gap: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    justify-items: start;
+    gap: 0.15rem;
+  }
+  .theme {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .theme:hover {
+    color: var(--ink);
+  }
+  .theme__dark,
+  :global([data-theme='dark']) .theme__light {
+    display: none;
+  }
+  :global([data-theme='dark']) .theme__dark {
+    display: inline;
+  }
+  :global([data-theme='dark']) .theme svg {
+    transform: rotate(180deg);
+  }
+
+  @media (max-width: 56rem) {
+    .rail {
+      position: static;
+      height: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem var(--gutter);
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rail__who p,
+    .rail ul,
+    .theme span {
+      display: none;
+    }
+    nav {
+      display: flex;
+      gap: clamp(0.7rem, 3.5vw, 1.2rem);
+      margin-left: auto;
+    }
+    nav a {
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+    }
+    .rail__foot {
+      display: block;
+    }
+    .theme {
+      padding: 0.3rem;
+      margin: -0.3rem;
+      color: var(--ink);
+    }
+  }
+</style>
