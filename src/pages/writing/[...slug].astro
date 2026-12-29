@@ -1,0 +1,255 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Orbit from '../../components/Orbit.astro';
+import { getPosts } from '../../lib/posts';
+import { formatDate, readingTime } from '../../lib/orbit';
+import katexCss from 'katex/dist/katex.min.css?url';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1] ?? null, older: posts[i + 1] ?? null },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingTime(post.body);
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  {/* The math stylesheet is only requested by posts that say `math: true`. */}
+  {post.data.math && <link slot="head" rel="stylesheet" href={katexCss} />}
+
+  <article class="wrap post">
+    <header class="post__head">
+      <div>
+        <p class="label">
+          <a href="/writing/">Writing</a> ·{' '}
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {minutes} min
+          {post.data.tags.length > 0 && <> · {post.data.tags.join(', ')}</>}
+        </p>
+        <h1>{post.data.title}</h1>
+        <p class="post__desc">{post.data.description}</p>
+      </div>
+      <Orbit class="post__mark" seed={post.id} size={150} stroke={0.8} />
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav class="post__next" aria-label="More writing">
+      {
+        older ? (
+          <a href={`/writing/${older.id}/`}>
+            <span class="label">Earlier</span>
+            {older.data.title}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        newer && (
+          <a class="post__newer" href={`/writing/${newer.id}/`}>
+            <span class="label">Later</span>
+            {newer.data.title}
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .post__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: clamp(3rem, 9vw, 6.5rem) clamp(1.8rem, 4vw, 2.8rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .post__head .label a {
+    text-decoration: none;
+  }
+  .post__head h1 {
+    font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+    max-width: 18ch;
+    margin-top: 0.8rem;
+  }
+  .post__desc {
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    max-width: 34rem;
+    margin-top: 1.2rem;
+  }
+  .post :global(.post__mark) {
+    flex: none;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  @media (max-width: 44rem) {
+    .post :global(.post__mark) {
+      display: none;
+    }
+  }
+
+  .prose {
+    max-width: var(--measure);
+    padding-top: clamp(2rem, 5vw, 3.2rem);
+    font-size: 1.0625rem;
+    line-height: 1.72;
+  }
+  .prose :global(> * + *) {
+    margin-top: 1.25em;
+  }
+  .prose :global(h2) {
+    font-size: 1.6rem;
+    margin-top: 2.2em;
+  }
+  .prose :global(h3) {
+    font-size: 1.25rem;
+    margin-top: 1.8em;
+  }
+  .prose :global(h2 + *),
+  .prose :global(h3 + *) {
+    margin-top: 0.7em;
+  }
+  .prose :global(a) {
+    text-decoration-color: var(--accent);
+  }
+  .prose :global(strong) {
+    font-weight: 600;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.3em;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.35em;
+  }
+  .prose :global(li::marker) {
+    color: var(--muted);
+  }
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding-left: 1.2em;
+    border-left: 1px solid var(--accent);
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin-block: 2.6em;
+  }
+  .prose :global(img) {
+    height: auto;
+    border-radius: 2px;
+  }
+  .prose :global(figcaption) {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-top: 0.7rem;
+  }
+  .prose :global(:not(pre) > code) {
+    font-family: var(--mono);
+    font-size: 0.82em;
+    background: var(--paper-2);
+    padding: 0.12em 0.36em;
+    border-radius: 3px;
+  }
+  .prose :global(pre) {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.65;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow-x: auto;
+    background: var(--paper-2) !important;
+    /* code may run a little wider than the text column */
+    width: min(100vw - 2 * var(--gutter), var(--measure) + 6rem);
+    max-width: none;
+  }
+  .prose :global(pre code) {
+    font-family: inherit;
+  }
+  /* Shiki emits both palettes as CSS variables; pick one per edition. */
+  .prose :global(.astro-code span) {
+    color: var(--shiki-light);
+  }
+  :global([data-theme='dark']) .prose :global(.astro-code span) {
+    color: var(--shiki-dark);
+  }
+  .prose :global(table) {
+    border-collapse: collapse;
+    font-size: 1rem;
+    width: 100%;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .prose :global(th) {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .prose :global(.katex) {
+    font-size: 1.05em;
+  }
+  .prose :global(.katex-display) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.4rem;
+  }
+  .prose :global(.footnotes) {
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .prose :global(.footnotes h2) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .post__next {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: clamp(3rem, 8vw, 5rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+  }
+  .post__next a {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .post__next .label {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .post__newer {
+    text-align: right;
+  }
+</style>

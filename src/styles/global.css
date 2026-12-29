@@ -1,0 +1,283 @@
+/* Fonts: latin subsets only, self-hosted, swapped in after first paint.
+   Montserrat for display, Inter for text, JetBrains Mono for code alone. */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-italic.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+
+/* Day: black ink on a white wall. One highlighter is the only colour. */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f2f2f0;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --rule: rgba(0, 0, 0, 0.15);
+  --rule-soft: rgba(0, 0, 0, 0.07);
+  --accent: #111111;
+  --hl: #bfe0ff;
+  --hl-ink: #0b1a2b;
+  --fig-bg: #ffffff;
+  --fig-ink: #111111;
+
+  --display: 'Montserrat', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --rail: 15.5rem;
+  --gutter: clamp(1.25rem, 3.4vw, 2.8rem);
+  --measure: 40rem;
+  color-scheme: light;
+}
+
+/* Night: the same page, reversed. */
+:root[data-theme='dark'] {
+  --paper: #0b0b0b;
+  --paper-2: #171717;
+  --ink: #ececec;
+  --muted: #8f8f8f;
+  --rule: rgba(255, 255, 255, 0.18);
+  --rule-soft: rgba(255, 255, 255, 0.08);
+  --accent: #ececec;
+  --fig-bg: #0b0b0b;
+  --fig-ink: #f2f2f2;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 2rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: 'cv11', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::selection {
+  background: var(--hl);
+  color: var(--hl-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--muted);
+}
+/* Anything you can press picks up the highlighter. */
+a:hover {
+  background: var(--hl);
+  color: var(--hl-ink);
+  text-decoration-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* Small label: figure captions, dates, section marks. */
+.label {
+  font-family: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 62rem;
+  padding-inline: var(--gutter);
+}
+
+/* A rail with the name and the way around, and the page beside it. */
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.shell__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+@media (max-width: 56rem) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* Inner pages share one header block. */
+.page-head {
+  padding-block: clamp(2.2rem, 6vw, 4.5rem) clamp(1.8rem, 4vw, 3rem);
+}
+.page-head h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  letter-spacing: -0.05em;
+  margin-top: 0.5rem;
+}
+.page-head .lede {
+  max-width: 34rem;
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* A hairline-ruled list row used for posts, papers and projects. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.rows > li {
+  border-bottom: 1px solid var(--rule);
+}
+.row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  gap: 0.5rem 1.5rem;
+  align-items: start;
+  padding-block: 1.35rem;
+  text-decoration: none;
+}
+.row__title {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.2;
+}
+.row__desc {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-top: 0.35rem;
+  max-width: 38rem;
+}
+.row__meta {
+  padding-top: 0.3rem;
+}
+.row__title {
+  width: fit-content;
+  padding-inline: 0.12em;
+  margin-left: -0.12em;
+}
+.row__mark {
+  color: var(--muted);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a.row:hover {
+  background: none;
+  color: inherit;
+}
+a.row:hover .row__title {
+  background: var(--hl);
+  color: var(--hl-ink);
+}
+a.row:hover .row__mark {
+  color: var(--ink);
+  transform: rotate(60deg);
+}
+.row__ext {
+  font-size: 0.9rem;
+  padding-top: 0.3rem;
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1rem;
+  }
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+  .row__meta {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

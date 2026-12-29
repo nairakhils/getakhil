@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { papers, software } from '../data/site';
+---
+
+<Base title="Work" description="Papers and software by Akhil Nair: binary accretion, quasars and GPU hydrodynamics codes.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Research and software</p>
+      <h1>Work</h1>
+      <p class="lede">Papers on binary accretion and on quasars, and the GPU hydrodynamics codes I write and use.</p>
+    </header>
+
+    <section class="group">
+      <h2 class="label">Papers</h2>
+      <ul class="rows">
+        {
+          papers.map((p) => (
+            <li>
+              <a class="row" href={p.href} rel="noopener">
+                <span class="label row__meta">{p.year}</span>
+                <div>
+                  <h3 class="row__title">{p.title}</h3>
+                  <p class="row__desc">
+                    {p.authors} · {p.venue}
+                  </p>
+                </div>
+                <span class="row__ext" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2 class="label">Software</h2>
+      <ul class="rows">
+        {
+          software.map((s) => {
+            const Tag = s.href ? 'a' : 'div';
+            return (
+              <li>
+                <Tag class="row" href={s.href ?? undefined} rel={s.href ? 'noopener' : undefined}>
+                  <span class="label row__meta">{s.stack}</span>
+                  <div>
+                    <h3 class="row__title">{s.name}</h3>
+                    <p class="row__desc">{s.desc}</p>
+                  </div>
+                  {s.href && (
+                    <span class="row__ext" aria-hidden="true">
+                      ↗
+                    </span>
+                  )}
+                </Tag>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .group + .group {
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+  .group h2 {
+    margin-bottom: 0.7rem;
+  }
+</style>

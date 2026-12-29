@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Orbit from './Orbit.astro';
+import { formatDate } from '../lib/orbit';
+
+interface Props {
+  posts: CollectionEntry<'writing'>[];
+}
+const { posts } = Astro.props;
+---
+
+<ul class="rows">
+  {
+    posts.map((post) => (
+      <li>
+        <a class="row" href={`/writing/${post.id}/`}>
+          <time class="label row__meta" datetime={post.data.date.toISOString()}>
+            {formatDate(post.data.date)}
+          </time>
+          <div>
+            <h3 class="row__title">
+              {post.data.title}
+              {post.data.draft && <span class="label"> (draft)</span>}
+            </h3>
+            <p class="row__desc">{post.data.description}</p>
+          </div>
+          <Orbit class="row__mark" seed={post.id} />
+        </a>
+      </li>
+    ))
+  }
+</ul>

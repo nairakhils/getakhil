@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostRows from '../../components/PostRows.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+
+<Base title="Writing" description="Notes by Akhil Nair on simulations, GPU codes and astrophysics.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">{posts.length} {posts.length === 1 ? 'entry' : 'entries'} · <a href="/rss.xml">RSS</a></p>
+      <h1>Writing</h1>
+      <p class="lede">Notes on simulations, GPU codes and projects in progress.</p>
+    </header>
+
+    {
+      years.map((year) => (
+        <section class="year">
+          <h2 class="label">{year}</h2>
+          <PostRows posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)} />
+        </section>
+      ))
+    }
+    {posts.length === 0 && <p class="lede">No posts yet.</p>}
+  </div>
+</Base>
+
+<style>
+  .year + .year {
+    margin-top: 3rem;
+  }
+  .year h2 {
+    margin-bottom: 0.7rem;
+  }
+</style>

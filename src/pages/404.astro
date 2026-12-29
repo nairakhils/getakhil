@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Orbit from '../components/Orbit.astro';
+---
+
+<Base title="Not found">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">404</p>
+      <h1>No page here</h1>
+      <p class="lede">There is no page at this address. <a href="/">Go to the home page</a>.</p>
+    </header>
+    <Orbit seed="unbound" size={220} stroke={0.8} />
+  </div>
+</Base>
