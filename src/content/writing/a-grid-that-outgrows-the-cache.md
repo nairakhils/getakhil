@@ -4,7 +4,7 @@ description: A fluid solver spends more time on each cell as its grid grows. I m
 date: 2026-12-29
 tags: [performance, simulations]
 math: true
-draft: true
+draft: false
 ---
 
 A grid code does the same arithmetic on every cell, so the time it spends on one cell should not depend on how many cells there are. I measured that time with a small fluid solver on one core of an Apple M4, and it does depend on the size of the grid: advancing one cell by one time step takes 4.9 nanoseconds on a grid of 64 by 64 cells and 6.6 on a grid of 2048 by 2048. The arithmetic has not changed, so I put the extra time down to memory, because the large grid no longer fits in the processor's caches.
