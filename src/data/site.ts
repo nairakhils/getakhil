@@ -59,18 +59,18 @@ export const software = [
 
 export const facts = [
   ['Role', 'PhD student, Computational Astrophysics Lab, Clemson University'],
-  ['Focus', 'Binary black hole systems'],
+  ['Focus', 'High energy astrophysics'],
   ['Methods', 'Hydrodynamics, semi-analytical, theoretical'],
   ['Stack', 'C++, CUDA, JAX / Python, JS'],
   ['Compute', 'Multi-GPU, HPC clusters, Metal'],
-  ['Location', 'Somewhere, Earth'],
+  ['Location', 'Clemson, South Carolina'],
 ] as const;
 
 export const timeline = [
   {
-    when: 'TBD',
-    what: 'Postdoc, somewhere',
-    note: 'Will potentially consider offers from anywhere with good coffee and fast GPUs.',
+    when: 'Next',
+    what: 'Open to postdoctoral positions',
+    note: 'Computational astrophysics, numerical methods and GPU computing.',
   },
   {
     when: '2023 to now',
@@ -78,12 +78,12 @@ export const timeline = [
     note: 'Computational hydrodynamics and binary black hole systems.',
   },
   {
-    when: 'Before that',
+    when: '',
     what: 'MSc Physics, University of Mumbai',
     note: 'Began work on quasars and CNNs for radio morphology classification.',
   },
   {
-    when: 'First',
+    when: '',
     what: 'BSc Physics, Ramnarain Ruia College, Mumbai',
     note: 'Began computational physics research.',
   },
