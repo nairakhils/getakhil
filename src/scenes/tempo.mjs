@@ -12,89 +12,9 @@
 // one whose pace is wanted, and the five bars around it are numbered 1 to 5.
 
 import { SCHEMES, WENO_IDEAL, mp5, parabola, ppmx, step, weno5 } from '../lib/recon.mjs';
+import { circle, clamp, fit, fixed, group, line, path, phrase, ramp, rect, slide, text } from './kit.mjs';
 
-// ------------------------------------------------------------ SVG pieces
-
-const r = (v) => String(+v.toFixed(2));
-const attr = (o) => (o == null || o >= 0.995 ? '' : ` opacity="${r(Math.max(o, 0))}"`);
-const line = (x1, y1, x2, y2, cls = 'ln', o) =>
-  `<line class="${cls}" x1="${r(x1)}" y1="${r(y1)}" x2="${r(x2)}" y2="${r(y2)}"${attr(o)}/>`;
-const rect = (x, y, w, h, cls = 'ln', o) =>
-  `<rect class="${cls}" x="${r(x)}" y="${r(y)}" width="${r(Math.max(w, 0))}" height="${r(Math.max(h, 0))}"${attr(o)}/>`;
-const circle = (x, y, radius, cls, o) => `<circle class="${cls}" cx="${r(x)}" cy="${r(y)}" r="${radius}"${attr(o)}/>`;
-const path = (points, cls = 'ln', o) =>
-  `<path class="${cls}" d="${points.map(([x, y], i) => `${i ? 'L' : 'M'}${r(x)},${r(y)}`).join(' ')}"${attr(o)}/>`;
-const text = (x, y, s, cls = 't', anchor = 'start', o) =>
-  `<text class="${cls}" x="${r(x)}" y="${r(y)}" text-anchor="${anchor}"${attr(o)}>${s}</text>`;
-const group = (body, o) => (o <= 0.005 ? '' : `<g${attr(o)}>${body}</g>`);
-
-const clamp = (v, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
-/** 0 before `from`, 1 after `to`, and a smooth rise between. */
-const ramp = (p, from, to) => {
-  const t = clamp((p - from) / (to - from));
-  return t * t * (3 - 2 * t);
-};
-const fixed = (v, digits = 2) => v.toFixed(digits);
-
-// ------------------------------------------------------------- the phrase
-
-const logCosh = (z) => Math.abs(z) + Math.log1p(Math.exp(-2 * Math.abs(z))) - Math.LN2;
-
-/**
- * A pace curve built from parts, with its running total. `pace(x)` is in
- * seconds per bar. `clock(x)` is the stopwatch reading at x, so the length of
- * the bar from x to x + 1 is clock(x + 1) - clock(x), with no approximation.
- */
-export function phrase(parts) {
-  const pace = (x) =>
-    parts.reduce((sum, q) => {
-      if (q.kind === 'hump') return sum + q.size / Math.cosh((x - q.at) / q.width) ** 2;
-      if (q.kind === 'slope') return sum + 0.5 * q.size * (1 + Math.tanh((x - q.at) / q.width));
-      if (q.kind === 'jump') return sum + (x >= q.at ? q.size : 0);
-      return sum + q.size;
-    }, 0);
-  const clock = (x) =>
-    parts.reduce((sum, q) => {
-      if (q.kind === 'hump') return sum + q.size * q.width * Math.tanh((x - q.at) / q.width);
-      if (q.kind === 'slope') return sum + 0.5 * q.size * (x + q.width * logCosh((x - q.at) / q.width));
-      if (q.kind === 'jump') return sum + q.size * Math.max(0, x - q.at);
-      return sum + q.size * x;
-    }, 0);
-  /** The same phrase played `shift` bars later. */
-  const later = (shift) => ({
-    pace: (x) => pace(x - shift),
-    bar: (i) => clock(i + 1 - shift) - clock(i - shift),
-  });
-  return { pace, clock, later };
-}
-
-/**
- * The slope at x of the polynomial through the stopwatch readings at the
- * barlines first, first + 1, and so on. It is the polynomial pace curve whose
- * averages over those bars are `lengths`.
- */
-export function fit(lengths, first) {
-  const xs = [first];
-  const ys = [0];
-  lengths.forEach((d, k) => {
-    xs.push(first + k + 1);
-    ys.push(ys[k] + d);
-  });
-  return (x) => {
-    let slope = 0;
-    for (let k = 0; k < xs.length; k++) {
-      let term = 0;
-      for (let m = 0; m < xs.length; m++) {
-        if (m === k) continue;
-        let product = 1 / (xs[k] - xs[m]);
-        for (let l = 0; l < xs.length; l++) if (l !== k && l !== m) product *= (x - xs[l]) / (xs[k] - xs[l]);
-        term += product;
-      }
-      slope += ys[k] * term;
-    }
-    return slope;
-  };
-}
+export { fit, phrase };
 
 // ------------------------------------------------------------- the layout
 
@@ -180,16 +100,6 @@ function truth(L, played, jumpAt, cls = 'ln-thin', o) {
 }
 
 const stencil = (bar) => [bar(-3), bar(-2), bar(-1), bar(0), bar(1)];
-
-// A scene slides its phrase to the right by up to `bars` bars while p goes
-// from `from` to `to`. `when(x0, x)` is the p at which the point of the
-// phrase that starts at x0 reaches x, which is where a step of the text
-// belongs.
-function slide(bars, from, to) {
-  const shift = (p) => bars * clamp((p - from) / (to - from));
-  const when = (x0, x) => from + ((to - from) * (x - x0)) / bars;
-  return { shift, when };
-}
 
 // ---------------------------------------------- 1. five bars and a barline
 
@@ -475,7 +385,7 @@ const race = {
   still: 0.7,
   steps: [
     { at: 0, text: 'Now each scheme carries the same phrase around a ring of 80 bars. Both panels move with the phrase, so an exact scheme would leave the lines on the grey steps at every distance. On the left is a sudden change of tempo. On the right is a slowing that is three and a half bars wide at half its height.' },
-    { at: 0.1, text: 'The sudden change spreads over a few bars in the first lap, and after that it widens slowly. With all three schemes the pace stays within the range between the two tempos.' },
+    { at: 0.1, text: 'The sudden change spreads over a few bars in the first lap, and after that it widens slowly. The pace leaves the range between the two tempos by less than 1 percent of the change with WENO5 and 0.2 percent with MP5, and with PPMX it stays inside.' },
     { at: 0.4, text: 'The three differ most at the smooth top. It loses height on every lap, and it loses the most with WENO5.' },
     { at: 0.8, text: 'After six laps, 480 bars of travel, the change is spread over 8 bars with WENO5, 7 with PPMX and 6 with MP5. The top has 50 percent of its height left with WENO5, 56 with PPMX and 64 with MP5.' },
   ],

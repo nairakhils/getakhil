@@ -50,35 +50,60 @@ export function weno5(a, b, c, d, e, detail) {
 
 // -------------------------------------------------------------------- MP5
 
-/** MP5 of Suresh and Huynh (1997), with their alpha = 4. */
-export function mp5(a, b, c, d, e, detail) {
+/**
+ * MP5 of Suresh and Huynh (1997). `alpha` sets how far the upper limit `ul`
+ * lies beyond cell c, as a multiple of the step from b to c. They use 4.
+ *
+ * The allowed interval is the overlap of two ranges. One spans c, d and the
+ * median value `md`. The other spans c, the upper limit `ul` and the
+ * large-curvature value `lc`. The curvature terms `d4` are zero unless the
+ * second differences of neighbouring cells have the same sign and the larger
+ * is less than four times the smaller. With both at zero the overlap is the
+ * range from c to `mp`. `stretch: false` sets both to zero and changes
+ * nothing else.
+ *
+ * The published scheme returns the estimate without building the interval
+ * when (vor - c)(vor - vmp) is at most `tolerance`, which they set to 1e-10.
+ * With a tolerance of zero that is the same as clipping to the overlap,
+ * because the range from c to `mp` lies inside it. With 1e-10 an estimate
+ * may pass while it lies outside the overlap by up to about 1e-5.
+ */
+export function mp5(a, b, c, d, e, detail, alpha = 4, { stretch = true, tolerance = 1e-10 } = {}) {
   const vor = fifth(a, b, c, d, e);
-  const vmp = c + minmod2(d - c, 4 * (c - b));
+  const vmp = c + minmod2(d - c, alpha * (c - b));
   const dm = a - 2 * b + c;
   const d0 = b - 2 * c + d;
   const dp = c - 2 * d + e;
-  const d4p = minmod4(4 * d0 - dp, 4 * dp - d0, d0, dp);
-  const d4m = minmod4(4 * d0 - dm, 4 * dm - d0, d0, dm);
-  const vul = c + 4 * (c - b);
+  const d4p = stretch ? minmod4(4 * d0 - dp, 4 * dp - d0, d0, dp) : 0;
+  const d4m = stretch ? minmod4(4 * d0 - dm, 4 * dm - d0, d0, dm) : 0;
+  const vul = c + alpha * (c - b);
   const vmd = 0.5 * (c + d) - 0.5 * d4p;
   const vlc = c + 0.5 * (c - b) + (4 / 3) * d4m;
   const vmin = max(min(c, d, vmd), min(c, vul, vlc));
   const vmax = min(max(c, d, vmd), max(c, vul, vlc));
-  // The published scheme skips the interval when this test passes. Inside the
-  // interval the median below returns `vor` too, so the result is the same.
-  const passes = (vor - c) * (vor - vmp) <= 1e-10;
+  const passes = (vor - c) * (vor - vmp) <= tolerance;
   const value = passes ? vor : vor + minmod2(vmin - vor, vmax - vor);
   if (detail) {
     detail.estimate = vor;
     detail.lo = vmin;
     detail.hi = vmax;
-    detail.plainLo = min(c, vmp);
-    detail.plainHi = max(c, vmp);
+    detail.mp = vmp;
+    detail.ul = vul;
+    detail.md = vmd;
+    detail.lc = vlc;
+    detail.bends = [dm, d0, dp];
+    detail.agreed = [d4m, d4p];
+    detail.near = [min(c, d, vmd), max(c, d, vmd)];
+    detail.far = [min(c, vul, vlc), max(c, vul, vlc)];
+    detail.passes = passes;
     detail.clipped = value !== vor;
     detail.value = value;
   }
   return value;
 }
+
+/** MP5 with both of its curvature terms set to zero and nothing else changed. */
+export const mp5Plain = (a, b, c, d, e, alpha = 4) => mp5(a, b, c, d, e, null, alpha, { stretch: false });
 
 // ------------------------------------------------------------------- PPMX
 

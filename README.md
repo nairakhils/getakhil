@@ -69,8 +69,9 @@ shelves are in `src/lib/posts.ts`.
 | The three reconstructions (WENO5, PPMX, MP5) that the post "The tempo between barlines" runs in the browser | `src/lib/recon.mjs` |
 | Check of those functions against the saved results of the Euler solver (`npm run check:recon`) | `checks/recon.check.mjs` |
 | Still figures of that post, drawn from the saved results (`npm run figures:tempo`) | `checks/recon.figures.mjs` |
+| Still figures of the post "Negative mass at the edge of a halo", drawn from the saved results (`npm run figures:halo`) | `checks/mp5.figures.mjs` |
 | Drawings set into posts | `src/figures/`, `src/lib/remark-figures.mjs` |
-| Drawings that move with the scroll | `src/scenes/`, `src/scripts/scrolly.ts` |
+| Drawings that move with the scroll (`kit.mjs` holds the pieces the scenes share) | `src/scenes/`, `src/scripts/scrolly.ts` |
 | Side rail and footer | `src/components/` |
 | Pages | `src/pages/` |
 
@@ -83,3 +84,6 @@ benchmark run, redraw the figures with `npm run figures:tiles` and update the nu
 The post "The tempo between barlines" quotes numbers from `checks/recon.results.json`, which holds the
 results of an Euler solver that is not part of this repository. Its step texts, in `src/scenes/tempo.mjs`,
 quote numbers that the scenes compute, so read a scene again after changing its phrase.
+
+The post "Negative mass at the edge of a halo" works the same way: its vortex numbers are in
+`checks/mp5.results.json`, from the same solver, and its scenes are in `src/scenes/halo.mjs`.

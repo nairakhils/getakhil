@@ -8,7 +8,7 @@
 // The moving figures of the same post are in src/scenes/tempo.mjs.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { fit, phrase } from '../src/scenes/tempo.mjs';
+import { fit, phrase } from '../src/scenes/kit.mjs';
 
 const out = new URL('../src/figures/tempo/', import.meta.url);
 const data = JSON.parse(readFileSync(new URL('recon.results.json', import.meta.url), 'utf8'));
