@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Orbit from '../../components/Orbit.astro';
-import { getPosts } from '../../lib/posts';
+import { categoryName, getPosts } from '../../lib/posts';
 import { formatDate, readingTime } from '../../lib/orbit';
 import katexCss from 'katex/dist/katex.min.css?url';
 
@@ -28,6 +28,7 @@ const minutes = readingTime(post.body);
       <div>
         <p class="label">
           <a href="/writing/">Writing</a> ·{' '}
+          <a href={`/writing/#${post.data.category}`}>{categoryName(post.data.category)}</a> ·{' '}
           <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {minutes} min
           {post.data.tags.length > 0 && <> · {post.data.tags.join(', ')}</>}
         </p>
@@ -63,6 +64,11 @@ const minutes = readingTime(post.body);
     </nav>
   </article>
 </Base>
+
+<script>
+  // Only a post with a moving drawing loads the code that moves it.
+  if (document.querySelector('.scrolly')) import('../../scripts/scrolly').then((m) => m.start());
+</script>
 
 <style>
   .post__head {
@@ -252,6 +258,82 @@ const minutes = readingTime(post.body);
   }
   .prose :global(.fig__svg .t-b) {
     font-weight: 600;
+  }
+  .prose :global(.fig__svg .ln-dot) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 4;
+  }
+  .prose :global(.fig__svg .ln-wide) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  .prose :global(.fig__svg .bar) {
+    stroke-width: 2;
+    stroke-linecap: butt;
+  }
+  .prose :global(.fig__svg .fit) {
+    stroke-width: 1.3;
+  }
+  .prose :global(.fig__svg .dot-hl) {
+    fill: var(--hl);
+    stroke: currentColor;
+  }
+
+  /* Drawings that move with the scroll. Without scripts a drawing is one
+     still frame followed by its steps as a list. With scripts the frame is
+     pinned while the tall track scrolls behind it. */
+  .prose :global(.scrolly__art) {
+    overflow: visible;
+  }
+  .prose :global(.scrolly .fig__svg) {
+    min-width: 0;
+    max-height: 58vh;
+    max-height: 58svh;
+  }
+  .prose :global(.scrolly__steps),
+  .prose :global(.scrolly__note) {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    max-width: var(--measure);
+  }
+  .prose :global(.scrolly__steps) {
+    color: var(--muted);
+    margin-block: 0.8rem 0;
+    padding-left: 1.3rem;
+  }
+  .prose :global(.scrolly__note) {
+    margin: 0.5rem 0 0;
+  }
+  .prose :global(.scrolly.is-live .scrolly__steps) {
+    display: none;
+  }
+  .prose :global(.scrolly.is-live .scrolly__track) {
+    height: calc(var(--screens) * 85vh);
+    height: calc(var(--screens) * 85lvh);
+  }
+  .prose :global(.scrolly.is-live .scrolly__pin) {
+    position: sticky;
+    top: 1rem;
+  }
+  .prose :global(.scrolly.is-live .scrolly__note) {
+    min-height: 7.5em;
+  }
+  .prose :global(.scrolly__gauge) {
+    height: 2px;
+    max-width: var(--measure);
+    background: var(--rule-soft);
+  }
+  .prose :global(.scrolly__gauge span) {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
   }
   .prose :global(:not(pre) > code) {
     font-family: var(--mono);
