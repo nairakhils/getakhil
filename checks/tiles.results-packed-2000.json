@@ -1,0 +1,31 @@
+{
+  "machine": {"cpu": "Apple M4", "fast_cores": 4, "l1d": 131072, "l2": 16777216, "l3": 0, "line": 128, "ram": 25769803776},
+  "build": {"compiler": "Apple LLVM 21.0.0 (clang-2100.4.1.1)", "flags": "-O3 -ffp-contract=off"},
+  "layout": {"fields": "packed", "stagger_bytes": 0, "row_pad": 0},
+  "timing": {"unit": "ns per cell per step", "batches": 5, "cell_updates_per_batch": 80000000},
+  "conservation_drift": 0.000e+00,
+  "all_checks_passed": true,
+  "wave": [{"n": 64, "error": 2.976306e-02, "order": 0.0000}, {"n": 128, "error": 1.584276e-02, "order": 0.9097}, {"n": 256, "error": 8.178695e-03, "order": 0.9539}],
+  "grid_sweep": [
+  ],
+  "tile_sweep": {"n": 2000, "rows": [
+  ]},
+  "stride_sweep": {"n": 2000, "strip_rows": 16, "square": 16, "rows": [
+    {"row_length": 2002, "none_min": 6.8806, "none_med": 7.0361, "strip_min": 5.4263, "strip_med": 5.5867, "square_min": 5.3967, "square_med": 5.5342, "same_bits": true},
+    {"row_length": 2016, "none_min": 6.7142, "none_med": 6.8825, "strip_min": 5.5892, "strip_med": 5.7472, "square_min": 5.7601, "square_med": 5.7805, "same_bits": true},
+    {"row_length": 2032, "none_min": 6.6622, "none_med": 6.6768, "strip_min": 5.5417, "strip_med": 5.6031, "square_min": 5.7902, "square_med": 5.8087, "same_bits": true},
+    {"row_length": 2040, "none_min": 6.5744, "none_med": 6.6486, "strip_min": 5.3720, "strip_med": 5.4308, "square_min": 5.5425, "square_med": 5.6189, "same_bits": true},
+    {"row_length": 2044, "none_min": 6.7436, "none_med": 6.8255, "strip_min": 5.6274, "strip_med": 5.6488, "square_min": 5.3485, "square_med": 5.4712, "same_bits": true},
+    {"row_length": 2046, "none_min": 6.9199, "none_med": 7.0121, "strip_min": 5.7379, "strip_med": 5.7692, "square_min": 5.5986, "square_med": 5.6268, "same_bits": true},
+    {"row_length": 2047, "none_min": 6.9464, "none_med": 7.0464, "strip_min": 5.8648, "strip_med": 5.8896, "square_min": 5.7182, "square_med": 5.9223, "same_bits": true},
+    {"row_length": 2048, "none_min": 8.6850, "none_med": 8.7491, "strip_min": 10.4969, "strip_med": 10.5177, "square_min": 10.1605, "square_med": 10.2761, "same_bits": true},
+    {"row_length": 2049, "none_min": 6.8492, "none_med": 6.9255, "strip_min": 5.8439, "strip_med": 5.8642, "square_min": 5.6817, "square_med": 5.7720, "same_bits": true},
+    {"row_length": 2050, "none_min": 7.0633, "none_med": 7.5088, "strip_min": 5.9067, "strip_med": 5.9183, "square_min": 5.7277, "square_med": 5.8359, "same_bits": true},
+    {"row_length": 2052, "none_min": 6.7723, "none_med": 6.8000, "strip_min": 5.5914, "strip_med": 5.6540, "square_min": 5.5113, "square_med": 5.5857, "same_bits": true},
+    {"row_length": 2056, "none_min": 6.6012, "none_med": 6.7146, "strip_min": 5.4378, "strip_med": 5.4732, "square_min": 5.5684, "square_med": 5.6227, "same_bits": true},
+    {"row_length": 2064, "none_min": 6.6664, "none_med": 6.7098, "strip_min": 5.5574, "strip_med": 5.6056, "square_min": 5.6374, "square_med": 5.6979, "same_bits": true},
+    {"row_length": 2080, "none_min": 7.0727, "none_med": 7.1388, "strip_min": 5.6999, "strip_med": 5.7322, "square_min": 5.7887, "square_med": 5.8050, "same_bits": true},
+    {"row_length": 2112, "none_min": 7.4372, "none_med": 7.4481, "strip_min": 5.6744, "strip_med": 5.6833, "square_min": 5.7789, "square_med": 5.8103, "same_bits": true},
+    {"row_length": 2176, "none_min": 7.6181, "none_med": 7.7112, "strip_min": 5.8721, "strip_med": 5.9448, "square_min": 5.6862, "square_med": 5.7069, "same_bits": true}
+  ]}
+}
