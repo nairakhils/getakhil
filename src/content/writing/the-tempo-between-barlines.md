@@ -5,7 +5,7 @@ date: 2026-12-30
 category: computational
 tags: [numerical methods, simulations]
 math: true
-draft: true
+draft: false
 ---
 
 Sit beside a pianist with a stopwatch and press the lap button every time the music crosses a barline. When the piece ends you have a column of lap times, one for each bar.
