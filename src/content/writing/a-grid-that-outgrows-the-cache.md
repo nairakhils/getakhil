@@ -2,6 +2,7 @@
 title: A grid that outgrows the cache
 description: A fluid solver spends more time on each cell as its grid grows. I measure the extra time, cut the grid into tiles to recover it, and describe a layout of the arrays that hid the result at first.
 date: 2026-12-29
+category: computational
 tags: [performance, simulations]
 math: true
 draft: false

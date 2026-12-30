@@ -13,6 +13,7 @@ export async function GET(context: APIContext) {
       description: post.data.description,
       pubDate: post.data.date,
       link: `/writing/${post.id}/`,
+      categories: [post.data.category, ...post.data.tags],
     })),
   });
 }

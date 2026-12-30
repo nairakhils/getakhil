@@ -5,3 +5,6 @@ dist/
 .DS_Store
 .claude/
 .cache/
+
+# private working files
+.local/
