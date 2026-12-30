@@ -160,6 +160,99 @@ const minutes = readingTime(post.body);
     color: var(--muted);
     margin-top: 0.7rem;
   }
+
+  /* Drawings. They carry no colours of their own: ink, a muted ink and the
+     highlighter come from the theme. A drawing may run wider than the text,
+     and on a narrow screen it scrolls sideways so its labels stay legible. */
+  .prose :global(.fig) {
+    margin-inline: 0;
+    margin-block: 2.2em;
+  }
+  .prose :global(.fig__art) {
+    width: min(100vw - 2 * var(--gutter), var(--measure) + 6rem);
+    max-width: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.3rem;
+  }
+  .prose :global(.fig__svg) {
+    display: block;
+    width: 100%;
+    min-width: 31rem;
+    height: auto;
+    color: var(--ink);
+    font-family: var(--text);
+  }
+  .prose :global(.fig figcaption) {
+    max-width: var(--measure);
+    line-height: 1.5;
+  }
+  .prose :global(.fig__n) {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .prose :global(.fig__svg :is(.ln, .ln-thin, .ln-dash, .ln-soft, .hl-ln)) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .prose :global(.fig__svg .ln-thin) {
+    stroke-width: 0.6;
+  }
+  .prose :global(.fig__svg .ln-dash) {
+    stroke-width: 0.8;
+    stroke-dasharray: 3 3;
+  }
+  .prose :global(.fig__svg .ln-soft) {
+    stroke: var(--rule);
+    stroke-width: 0.7;
+  }
+  .prose :global(.fig__svg .hl-ln) {
+    stroke: var(--hl);
+    stroke-width: 9;
+  }
+  .prose :global(.fig__svg .on-hl) {
+    stroke: var(--hl-ink);
+  }
+  .prose :global(.fig__svg .hl) {
+    fill: var(--hl);
+  }
+  .prose :global(.fig__svg .ink) {
+    fill: currentColor;
+  }
+  .prose :global(.fig__svg .sheet) {
+    fill: var(--paper);
+    stroke: currentColor;
+  }
+  .prose :global(.fig__svg :is(.sheet-hl, .cell-hl)) {
+    fill: var(--hl);
+    stroke: var(--hl-ink);
+  }
+  .prose :global(.fig__svg .cell-hl) {
+    stroke-width: 0.7;
+  }
+  .prose :global(.fig__svg .dot) {
+    fill: var(--paper);
+    stroke: currentColor;
+  }
+  .prose :global(.fig__svg .dot-f) {
+    fill: currentColor;
+  }
+  .prose :global(.fig__svg .dot-on-hl) {
+    fill: var(--hl-ink);
+  }
+  .prose :global(.fig__svg .t) {
+    fill: currentColor;
+    font-size: 12px;
+  }
+  .prose :global(.fig__svg .t-m) {
+    fill: var(--muted);
+  }
+  .prose :global(.fig__svg .t-b) {
+    font-weight: 600;
+  }
   .prose :global(:not(pre) > code) {
     font-family: var(--mono);
     font-size: 0.82em;
