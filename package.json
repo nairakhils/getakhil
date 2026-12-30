@@ -4,10 +4,13 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "astro dev --force",
+    "build": "astro build --force",
     "preview": "astro preview",
-    "check:physics": "node checks/physics.ts"
+    "check:physics": "node checks/physics.ts",
+    "bench:tiles": "sh checks/tiles.sh",
+    "bench:ways": "sh checks/ways.sh",
+    "figures:tiles": "node checks/tiles.figures.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
