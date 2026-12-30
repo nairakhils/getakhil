@@ -1,11 +1,11 @@
 ---
 title: Negative mass at the edge of a halo
 description: A rotation curve gives the mass inside every measured radius, and a smooth fit through those masses can put negative mass just outside the edge of a halo. MP5 is one repair. I take its rule apart, switch the pieces off one at a time, and go back to a vortex I could not explain.
-date: 2026-12-31
+date: 2026-12-30
 category: computational
 tags: [numerical methods, simulations]
 math: true
-draft: true
+draft: false
 ---
 
 I made up a halo to see a fit go wrong. I put all the mass of a galaxy in a round halo and let gas with no mass and no pressure of its own trace circular orbits in it. The speed $v$ of the gas at radius $r$ then gives the mass inside that radius, $M = v^2 r / G$. I chose six equally spaced radii and gave myself the exact speed at each. Six exact speeds are six exact masses.
