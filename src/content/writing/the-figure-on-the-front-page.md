@@ -2,6 +2,7 @@
 title: The figure on the front page
 description: The home page draws the orbits of one or two test bodies around a binary. This note gives the equations, the starting conditions and the numerical error.
 date: 2026-12-28
+category: science
 tags: [site, three-body problem]
 math: true
 ---

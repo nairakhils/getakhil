@@ -9,6 +9,8 @@ const writing = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    // Where the post is listed on the writing page: see CATEGORIES in src/lib/posts.ts.
+    category: z.enum(['science', 'computational', 'other']).default('other'),
     tags: z.array(z.string()).default([]),
     math: z.boolean().default(false),
     draft: z.boolean().default(false),

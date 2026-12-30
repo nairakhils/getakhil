@@ -1,10 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostRows from '../../components/PostRows.astro';
-import { getPosts } from '../../lib/posts';
+import { CATEGORIES, getPosts } from '../../lib/posts';
 
 const posts = await getPosts();
-const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+const shelves = CATEGORIES.map((category) => ({
+  ...category,
+  posts: posts.filter((p) => p.data.category === category.id),
+}));
 ---
 
 <Base title="Writing" description="Notes by Akhil Nair on simulations, GPU codes and astrophysics.">
@@ -15,23 +18,98 @@ const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
       <p class="lede">Notes on simulations, GPU codes and projects in progress.</p>
     </header>
 
-    {
-      years.map((year) => (
-        <section class="year">
-          <h2 class="label">{year}</h2>
-          <PostRows posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)} />
-        </section>
-      ))
-    }
+    {/* Each tag is a link to its shelf. The style sheet below hides the other
+        shelves while one is the target of the address, so the tags filter the
+        list without a script. */}
+    <nav class="tags" aria-label="Kinds of writing">
+      <a href="#all" data-shelf="all">All <span>{posts.length}</span></a>
+      {
+        shelves.map((shelf) => (
+          <a href={`#${shelf.id}`} data-shelf={shelf.id} class:list={{ 'is-empty': shelf.posts.length === 0 }}>
+            {shelf.name} <span>{shelf.posts.length}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="shelves" id="all">
+      {
+        shelves.map((shelf) => (
+          <section class:list={['shelf', { 'shelf--empty': shelf.posts.length === 0 }]} id={shelf.id}>
+            <h2 class="label">{shelf.name}</h2>
+            <p class="shelf__note">{shelf.note}</p>
+            {shelf.posts.length > 0 ? <PostRows posts={shelf.posts} /> : <p class="shelf__none">Nothing here yet.</p>}
+          </section>
+        ))
+      }
+    </div>
     {posts.length === 0 && <p class="lede">No posts yet.</p>}
   </div>
 </Base>
 
 <style>
-  .year + .year {
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.6rem;
+  }
+  .tags a {
+    font-size: 0.875rem;
+    line-height: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .tags a:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .tags a span {
+    margin-left: 0.3rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+  .tags a.is-empty {
+    border-style: dashed;
+  }
+  /* The tag of the shelf in the address is marked. With no shelf there, All is. */
+  .wrap:not(:has(.shelf:target)) .tags a[data-shelf='all'],
+  .wrap:has(#science:target) .tags a[data-shelf='science'],
+  .wrap:has(#computational:target) .tags a[data-shelf='computational'],
+  .wrap:has(#other:target) .tags a[data-shelf='other'] {
+    background: var(--hl);
+    border-color: var(--hl);
+    color: var(--hl-ink);
+  }
+
+  .shelves,
+  .shelf {
+    /* a tag moves the page no further than it must */
+    scroll-margin-top: 45vh;
+  }
+  .shelf + .shelf {
     margin-top: 3rem;
   }
-  .year h2 {
-    margin-bottom: 0.7rem;
+  .shelf h2 {
+    margin-bottom: 0.2rem;
+  }
+  .shelf__note,
+  .shelf__none {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin: 0 0 0.7rem;
+  }
+  .shelf--empty {
+    display: none;
+  }
+  .shelves:has(.shelf:target) .shelf:not(:target) {
+    display: none;
+  }
+  .shelf:target {
+    display: block;
+    margin-top: 0;
   }
 </style>
