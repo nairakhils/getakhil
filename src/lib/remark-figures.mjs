@@ -20,7 +20,10 @@
 import { readFileSync } from 'node:fs';
 
 const figures = new URL('../figures/', import.meta.url);
-const sceneFiles = { tempo: () => import('../scenes/tempo.mjs') };
+const sceneFiles = {
+  tempo: () => import('../scenes/tempo.mjs'),
+  halo: () => import('../scenes/halo.mjs'),
+};
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const caption = (count, alt) =>

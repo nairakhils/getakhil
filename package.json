@@ -12,7 +12,8 @@
     "bench:ways": "sh checks/ways.sh",
     "figures:tiles": "node checks/tiles.figures.mjs",
     "figures:tempo": "node checks/recon.figures.mjs",
-    "check:recon": "node checks/recon.check.mjs"
+    "check:recon": "node checks/recon.check.mjs",
+    "figures:halo": "node checks/mp5.figures.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
